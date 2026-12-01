@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Nav from "@/components/Nav";
 import TermsGateCTA from "@/components/TermsGateCTA";
 import TrackedLink from "@/components/TrackedLink";
@@ -63,6 +64,9 @@ export default function WhatToExpect() {
                 <p>The afternoon is for settling in — you will see your tambo, meet the team, and find your bearings. A ceremony is held on the first night of your retreat, so the timing of the day is built around it.</p>
                 <p><strong>We recommend arriving in Iquitos one or two nights before your retreat.</strong> It gives you time to rest after travel and avoids the risk of a delayed flight pushing you past the 1 PM transfer. A night or two in Iquitos afterward is also worth considering.</p>
                 <p><strong>Airport pickup is not included.</strong> Uber is available in Iquitos, but it is smart to bring cash in soles in case Uber is not working or a driver asks for cash. Motor taxis from the airport to hotels in Iquitos usually cost about 30–70 soles. <strong>Drop-off at Iquitos airport and Iquitos city is included on the last day,</strong> with airport drop-off for departures after 3 PM.</p>
+                <Link href="/#pricing" className="link-arrow">
+                  See prices and upcoming dates for our ayahuasca retreat near Iquitos
+                </Link>
               </div>
             </div>
           </div>
