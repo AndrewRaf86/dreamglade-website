@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import Nav from "@/components/Nav";
 import FAQItem from "@/components/FAQItem";
-import TermsGateCTA from "@/components/TermsGateCTA";
+import InquiryCTA from "@/components/InquiryCTA";
 import PricingSection from "@/components/PricingSection";
 import TrackedLink from "@/components/TrackedLink";
 import SiteImage from "@/components/SiteImage";
@@ -77,7 +77,7 @@ export default async function Home() {
                 Dreamglade is a small-group ayahuasca and plant dieta retreat near Iquitos, Peru — with no more than ten guests, traditional Shipibo-led ceremonies, personal preparation, and 25 hectares of rainforest around a quiet lake.
               </p>
               <div className="hero__actions">
-                <TermsGateCTA trackLocation="hero" />
+                <InquiryCTA trackLocation="hero" />
                 <TrackedLink href="#about" className="ghost-link" event="About Click" properties={{ location: "hero", destination: "about" }}>Learn about Dreamglade</TrackedLink>
               </div>
               <div className="hero__social">
@@ -136,7 +136,7 @@ export default async function Home() {
               <TrackedLink href="/faq" className="homepage-trust-links__item" event="FAQ Click" properties={{ location: "homepage-before-apply", destination: "faq" }}>FAQ</TrackedLink>
             </div>
 
-            <TermsGateCTA label="Begin your inquiry" className="link-arrow homepage-trust-cta" trackLocation="homepage-before-apply" />
+            <InquiryCTA label="Begin your inquiry" className="link-arrow homepage-trust-cta" trackLocation="homepage-before-apply" tone="light" />
           </div>
         </div>
       </section>
@@ -501,7 +501,7 @@ export default async function Home() {
                   <p className="avail-card__detail">A new retreat begins every week</p>
                   <p className="avail-card__detail">Join Monday or Friday, stay up to 2 weeks</p>
                   <TrackedLink
-                    href={`mailto:booking@dreamglade.com?subject=${encodeURIComponent(`Dreamglade availability inquiry: ${label}`)}`}
+                    href={`mailto:${FACTS.contact.email}?subject=${encodeURIComponent(`Dreamglade availability inquiry: ${label}`)}`}
                     className="avail-card__cta"
                     event="Availability Click"
                     properties={{ location: "availability", retreat: label }}
@@ -654,7 +654,7 @@ export default async function Home() {
           <p className="bleed-cta__sub">
             Paul reads every inquiry. A short inquiry is all it takes to get started — no medical history at this stage.
           </p>
-          <TermsGateCTA trackLocation="bottom-cta" />
+          <InquiryCTA trackLocation="bottom-cta" />
           <p className="bleed-cta__note">
             After your application is reviewed, Paul will email you the full registration and signed agreement before your arrival date is confirmed.
           </p>

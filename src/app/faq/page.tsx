@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import FAQItem from "@/components/FAQItem";
-import TermsGateCTA from "@/components/TermsGateCTA";
+import InquiryCTA from "@/components/InquiryCTA";
 import TrackedLink from "@/components/TrackedLink";
 import StructuredData from "@/components/StructuredData";
 import { buildPageGraph, SCHEMA_IDS } from "@/lib/structured-data";
@@ -318,7 +318,7 @@ export default function FAQ() {
             </p>
           </div>
           <div className="center" style={{ marginTop: 32 }}>
-            <TermsGateCTA trackLocation="faq-page" />
+            <InquiryCTA trackLocation="faq-page" />
           </div>
         </div>
       </section>

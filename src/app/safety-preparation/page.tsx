@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
-import TermsGateCTA from "@/components/TermsGateCTA";
+import InquiryCTA from "@/components/InquiryCTA";
 import SiteImage from "@/components/SiteImage";
 import StructuredData from "@/components/StructuredData";
 import { buildPageGraph, SCHEMA_IDS } from "@/lib/structured-data";
@@ -163,7 +163,7 @@ export default function SafetyPreparation() {
             </p>
           </div>
           <div className="center" style={{ marginTop: 40 }}>
-            <TermsGateCTA trackLocation="safety-page" />
+            <InquiryCTA trackLocation="safety-page" />
           </div>
         </div>
       </section>

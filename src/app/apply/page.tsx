@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
-import TermsGateCTA from "@/components/TermsGateCTA";
+import InquiryCTA from "@/components/InquiryCTA";
 import TrackedLink from "@/components/TrackedLink";
 import SiteImage from "@/components/SiteImage";
 import ProcessSteps from "@/components/ProcessSteps";
@@ -46,7 +46,7 @@ export default function Apply() {
             Paul reviews every application personally. This is the first step in a conversation.
           </p>
           <div style={{ marginTop: 16 }}>
-            <TermsGateCTA trackLocation="apply" />
+            <InquiryCTA trackLocation="apply" />
           </div>
         </div>
       </section>
@@ -74,7 +74,7 @@ export default function Apply() {
         <div className="container container--narrow center">
           <span className="eyebrow eyebrow--center" style={{ justifySelf: "center" }}>Ready when you are</span>
           <h2 className="display" style={{ color: "var(--cream)", marginTop: 16, marginBottom: 40 }}>The first <em>step.</em></h2>
-          <TermsGateCTA trackLocation="apply" />
+          <InquiryCTA trackLocation="apply" />
           <p style={{ marginTop: 32, fontSize: 14, color: "var(--beige)", maxWidth: 560, marginLeft: "auto", marginRight: "auto" }}>
             After your application is reviewed, Paul will email you the full registration and signed agreement before your arrival date is confirmed.
           </p>

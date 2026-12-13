@@ -27,7 +27,7 @@ test("hero is readable and the Apply CTA is visible and tappable", async ({ page
   expect(box.x + box.width, "H1 clipped at right edge").toBeLessThanOrEqual(vw + 1);
   const fontPx = await h1.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   expect(fontPx).toBeGreaterThanOrEqual(28);
-  const cta = page.locator(".hero").getByRole("button", { name: /Begin Your Application/i });
+  const cta = page.locator(".hero").getByRole("link", { name: /Begin Your Application/i });
   await expect(cta).toBeInViewport();
   const c = (await cta.boundingBox())!;
   expect(c.height, "tap target height").toBeGreaterThanOrEqual(44);
@@ -51,17 +51,22 @@ test("availability cards fit the screen without clipping their text", async ({ p
   }
 });
 
-test("Apply flow works on a phone viewport", async ({ page }) => {
+test("Apply CTA and its fallback address fit a phone viewport and are tappable", async ({ page }) => {
   await open(page, "/apply");
-  await page.getByRole("button", { name: /Begin Your Application/i }).first().click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toBeVisible();
-  const b = (await dialog.locator(".terms-gate-modal").boundingBox())!;
-  const vp = page.viewportSize()!;
-  expect(b.x).toBeGreaterThanOrEqual(0);
-  expect(b.x + b.width).toBeLessThanOrEqual(vp.width + 1);
-  await dialog.getByRole("checkbox").check();
-  await expect(dialog.getByRole("button", { name: /Continue/i })).toBeEnabled();
+  const block = page.locator(".inquiry-cta").first();
+  const cta = block.locator("a.cta-button");
+  await cta.scrollIntoViewIfNeeded();
+  const vw = page.viewportSize()!.width;
+  const c = (await cta.boundingBox())!;
+  expect(c.height, "tap target height").toBeGreaterThanOrEqual(44);
+  const email = block.locator(".inquiry-cta__email");
+  await expect(email).toBeVisible();
+  const e = (await email.boundingBox())!;
+  expect(e.x).toBeGreaterThanOrEqual(0);
+  expect(e.x + e.width, "address clipped at right edge").toBeLessThanOrEqual(vw + 1);
+  // The button must be the topmost element at its centre: nothing overlays it.
+  const covered = await cta.evaluate((el) => { const r = el.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !(t === el || el.contains(t)); });
+  expect(covered, "something overlays the Apply CTA").toBe(false);
 });
 
 test("FAQ layout: questions fit and an answer opens in view", async ({ page }) => {
