@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "@/components/Nav";
-import TermsGateCTA from "@/components/TermsGateCTA";
+import InquiryCTA from "@/components/InquiryCTA";
 import TrackedLink from "@/components/TrackedLink";
 import SiteImage from "@/components/SiteImage";
 import JourneyMap from "@/components/JourneyMap";
@@ -303,7 +303,7 @@ export default function WhatToExpect() {
             </article>
           </div>
           <div style={{ marginTop: "clamp(48px, 5vw, 64px)", textAlign: "center" }}>
-            <TermsGateCTA trackLocation="experience-page" />
+            <InquiryCTA trackLocation="experience-page" tone="light" />
           </div>
         </div>
       </section>

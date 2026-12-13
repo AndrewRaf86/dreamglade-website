@@ -4,6 +4,21 @@ Newest first. Field definitions and rules: [README.md](README.md).
 
 ---
 
+### DG-2026-008 — Apply / "Begin your application" buttons become direct mailto links
+- **DATE:** PROPOSED (on merge of the booking-buttons PR)
+- **CHANGE:** Replaced the JavaScript Terms-gate modal (`TermsGateCTA`) with `InquiryCTA`: a plain `mailto:booking@dreamglade.com?subject=Dreamglade retreat inquiry` link that works before hydration and with JavaScript off. A visible, selectable copy of the address and a "please read the Terms & Conditions" link sit directly under every such button. The availability-card mailto now reads the address from `FACTS`. Nav/footer/pricing "Apply" links still go to `/apply`.
+- **CATEGORY:** cta
+- **HYPOTHESIS:** The old button was a `<button>` that needed working JS, a checkbox tick and a script-assigned `mailto:` navigation; any guest whose scripts failed to load, whose in-app browser ignored script-initiated `mailto:`, or whose short/landscape screen clipped the modal could not reach the booking inbox. A real link plus a visible address removes those failure points.
+- **WHY:** Guests reported the booking button not working; it worked for the owner and testers. Reproduced (emulated): button is inert with JS off; modal is clipped and not scrollable at 568×320.
+- **BASELINE:** Gate flow = 3 taps (button, checkbox, Continue). `email_click` was the last observable step. No stable count of failed attempts exists.
+- **EXPECTED_OUTCOME:** One tap opens the draft; guests without a mail app can copy the address.
+- **PRIMARY_METRIC:** `email_click` per `/apply` and homepage session (GA4), plus fewer "button doesn't work" reports to Paul.
+- **SECONDARY_METRIC:** `apply_click` no longer fires from hero/apply-page buttons (it still fires for nav/footer/pricing links); funnel reports must be read accordingly.
+- **MEASUREMENT_WINDOW:** 28 days after deploy
+- **7_DAY_RESULT / 28_DAY_RESULT / ACTUAL_RESULT:** —
+- **STATUS:** PENDING
+- **NOTES:** The explicit Terms checkbox is gone; the Terms link is now an advisory line next to the button. Wade/Clarisa/Paul should confirm they are comfortable with that. Real-device and in-app-browser taps still need a human check (see PR description).
+
 ### DG-2026-007 — Automatically hide expired retreat windows
 - **DATE:** PROPOSED (2026-11-15)
 - **CHANGE:** Removed the expired card and moved the remaining dates to `src/lib/retreat-windows.ts`. Add future approved windows there in chronological order using ISO dates. The homepage filters on each request and offers a link to Paul when no windows remain.

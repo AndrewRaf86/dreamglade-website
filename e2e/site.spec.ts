@@ -54,29 +54,50 @@ test("availability: cards render, none expired, CTA is a booking mailto and fire
   expect(ev.some((e) => e[0] === "event" && e[1] === "availability_click")).toBe(true);
 });
 
-test("apply gate: opens, Continue stays disabled until terms are acknowledged; nothing is sent", async ({ page }) => {
-  await open(page, "/apply");
-  await page.getByRole("button", { name: /Begin Your Application/i }).first().click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("link", { name: /Terms & Conditions/i })).toHaveAttribute("href", "/terms-and-conditions");
-  const cont = dialog.getByRole("button", { name: /Continue/i });
-  await expect(cont).toBeDisabled();
-  await dialog.getByRole("checkbox").check();
-  await expect(cont).toBeEnabled();
-  expect((await events(page)).some((e) => e[1] === "apply_click")).toBe(true);
-  expect(await mailtoClicks(page)).toHaveLength(0); // we never press Continue
-  await page.keyboard.press("Escape");
-  await expect(dialog).toBeHidden();
+const INQUIRY_HREF = /^mailto:booking@dreamglade\.com\?subject=Dreamglade%20retreat%20inquiry$/;
+const CTA_PAGES = ["/", "/apply", "/faq", "/safety-preparation", "/what-to-expect", "/master-plants"];
+
+test.describe("inquiry CTAs are direct mailto links to the booking inbox", () => {
+  for (const path of CTA_PAGES) {
+    test(`${path}: every Begin/Apply inquiry button is a mailto with the visible address beside it`, async ({ page }) => {
+      await open(page, path);
+      const blocks = page.locator(".inquiry-cta");
+      expect(await blocks.count(), "no inquiry CTA found").toBeGreaterThan(0);
+      for (let i = 0; i < (await blocks.count()); i++) {
+        const block = blocks.nth(i);
+        await expect(block.locator("a").first()).toHaveAttribute("href", INQUIRY_HREF);
+        await expect(block.locator(".inquiry-cta__email")).toHaveText("booking@dreamglade.com");
+        await expect(block.getByRole("link", { name: /Terms & Conditions/i })).toHaveAttribute("href", "/terms-and-conditions");
+      }
+    });
+  }
+
+  test("tapping the apply CTA fires email_click once and only opens a draft (mailto is intercepted)", async ({ page }) => {
+    await open(page, "/apply");
+    await page.locator(".inquiry-cta a.cta-button").first().click();
+    expect(await mailtoClicks(page)).toEqual(["mailto:booking@dreamglade.com?subject=Dreamglade%20retreat%20inquiry"]);
+    const ev = (await events(page)).filter((e) => e[1] === "email_click");
+    expect(ev).toHaveLength(1);
+    expect(ev[0][2]).toEqual({ location: "apply", destination: "booking" });
+  });
+
+  test("home hero CTA is a link, not a button, and fires email_click", async ({ page }) => {
+    await open(page, "/");
+    const cta = page.locator(".hero").getByRole("link", { name: /Begin Your Application/i });
+    await expect(cta).toBeVisible();
+    await cta.click();
+    expect(await mailtoClicks(page)).toHaveLength(1);
+    expect((await events(page)).some((e) => e[1] === "email_click")).toBe(true);
+  });
 });
 
-test("home hero Apply CTA opens the same gate and fires apply_click", async ({ page }) => {
-  await open(page, "/");
-  const cta = page.locator(".hero").getByRole("button", { name: /Begin Your Application/i });
-  await expect(cta).toBeVisible();
-  await cta.click();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  expect((await events(page)).some((e) => e[1] === "apply_click")).toBe(true);
+test.describe("inquiry CTA without JavaScript (blocked/failed scripts, in-app browsers)", () => {
+  test.use({ javaScriptEnabled: false });
+  test("the button is still a real mailto link", async ({ page }) => {
+    await page.goto("/apply");
+    await expect(page.locator(".inquiry-cta a.cta-button").first()).toHaveAttribute("href", INQUIRY_HREF);
+    await expect(page.locator(".inquiry-cta__email").first()).toBeVisible();
+  });
 });
 
 test("navigation reaches Apply and FAQ", async ({ page, isMobile }) => {

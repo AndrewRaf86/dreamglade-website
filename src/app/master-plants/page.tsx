@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
-import TermsGateCTA from "@/components/TermsGateCTA";
+import InquiryCTA from "@/components/InquiryCTA";
 import TrackedLink from "@/components/TrackedLink";
 import SiteImage from "@/components/SiteImage";
 import StructuredData from "@/components/StructuredData";
@@ -159,7 +159,7 @@ export default function MasterPlants() {
             </p>
           </div>
           <div className="center" style={{ marginTop: 40 }}>
-            <TermsGateCTA trackLocation="master-plants-page" />
+            <InquiryCTA trackLocation="master-plants-page" />
           </div>
         </div>
       </section>
