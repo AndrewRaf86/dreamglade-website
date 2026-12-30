@@ -34,7 +34,7 @@ export default async function PricingSection() {
             </p>
             {pen.communal && (
               <p style={{ fontSize: 13, color: "var(--muted)", margin: "0 0 4px" }}>
-                ≈ S/. {pen.communal} <em style={{ fontStyle: "normal", opacity: 0.75 }}>(approximate)</em>
+                ≈ S/. {pen.communal} <em style={{ fontStyle: "normal" }}>(approximate)</em>
               </p>
             )}
             <p style={{ color: "var(--muted)", fontSize: 14, margin: "0 0 20px" }}>
@@ -60,7 +60,7 @@ export default async function PricingSection() {
             </p>
             {pen.twoPersonTambo && (
               <p style={{ fontSize: 13, color: "var(--muted)", margin: "0 0 4px" }}>
-                ≈ S/. {pen.twoPersonTambo} <em style={{ fontStyle: "normal", opacity: 0.75 }}>(approximate)</em>
+                ≈ S/. {pen.twoPersonTambo} <em style={{ fontStyle: "normal" }}>(approximate)</em>
               </p>
             )}
             <p style={{ color: "var(--muted)", fontSize: 14, margin: "0 0 20px" }}>
@@ -86,7 +86,7 @@ export default async function PricingSection() {
             </p>
             {pen.single && (
               <p style={{ fontSize: 13, color: "var(--muted)", margin: "0 0 4px" }}>
-                ≈ S/. {pen.single} <em style={{ fontStyle: "normal", opacity: 0.75 }}>(approximate)</em>
+                ≈ S/. {pen.single} <em style={{ fontStyle: "normal" }}>(approximate)</em>
               </p>
             )}
             <p style={{ color: "var(--muted)", fontSize: 14, margin: "0 0 20px" }}>

@@ -831,7 +831,7 @@ p + p { margin-top: 0.6em; }
   color: var(--gold-deep);
   font-weight: 600;
 }
-.notice h3 { font-size: clamp(20px, 1.6vw, 26px); }
+.notice h2, .notice h3 { font-size: clamp(20px, 1.6vw, 26px); }
 .notice p { font-size: 15px; color: var(--body); margin: 0; }
 
 .bleed-cta {

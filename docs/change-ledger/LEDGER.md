@@ -4,6 +4,20 @@ Newest first. Field definitions and rules: [README.md](README.md).
 
 ---
 
+### DG-2026-009 — SEO recovery: legacy redirects and small page fixes
+- **DATE:** PROPOSED (on merge)
+- **CHANGE:** Added redirects for legacy URLs that still returned 404; pointed the old plant-dieta and Kambo URLs at `/master-plants` instead of `/safety-preparation`; `/what-to-expect` lead image loads eagerly; raised contrast on the pricing "(approximate)" note; corrected heading levels in disclaimer boxes; Google review display floor 180+ → 200+ (public profile showed 210 on 2026-12-30); cancellation FAQ now states the seven days start when the deposit is paid, matching the Terms page.
+- **CATEGORY:** seo
+- **HYPOTHESIS:** Sending old URLs to the closest current page keeps visitors and search signals that a 404 or a loosely related page loses; loading the lead image eagerly shortens largest paint on `/what-to-expect`.
+- **WHY:** Read-only audit, 2026-12-30.
+- **BASELINE:** Traffic baselines are kept out of this public repository (owner's private SEO report). Lab: `/what-to-expect` mobile LCP about 3.7 s.
+- **EXPECTED_OUTCOME:** No 404 on the listed legacy URLs; `/what-to-expect` lead image requested without lazy-loading delay.
+- **PRIMARY_METRIC:** Search Console clicks to `/master-plants`; 404 views on legacy paths in Vercel Analytics.
+- **SECONDARY_METRIC:** Lab LCP on `/what-to-expect`.
+- **MEASUREMENT_WINDOW:** 28 and 90 days after deploy.
+- **STATUS:** PENDING
+- **NOTES:** A local before/after Lighthouse run showed simulated mobile LCP essentially unchanged (3.4 s → 3.3 s), so no speed gain is claimed. Restoring old testimonial pages is not part of this change: no republication permission is on record.
+
 ### DG-2026-008 — Apply / "Begin your application" buttons become direct mailto links
 - **DATE:** PROPOSED (on merge of the booking-buttons PR)
 - **CHANGE:** Replaced the JavaScript Terms-gate modal (`TermsGateCTA`) with `InquiryCTA`: a plain `mailto:booking@dreamglade.com?subject=Dreamglade retreat inquiry` link that works before hydration and with JavaScript off. A visible, selectable copy of the address and a "please read the Terms & Conditions" link sit directly under every such button. The availability-card mailto now reads the address from `FACTS`. Nav/footer/pricing "Apply" links still go to `/apply`.

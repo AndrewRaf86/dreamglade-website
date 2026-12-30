@@ -32,6 +32,22 @@ test("404 page is a real 404 with a way back", async ({ page }) => {
   await expect(page.getByText(/not found|404/i).first()).toBeVisible();
 });
 
+test("legacy URLs that used to 404 now redirect permanently", async ({ request }) => {
+  const moved = {
+    "/victor-sweden": "/#reviews",
+    "/privacy-tools": "/terms-and-conditions",
+    "/about/shipibo-healers": "/#healers",
+    "/about/ceremony/dsc03439": "/what-to-expect",
+    "/about/medicinal-plant-dietas": "/master-plants",
+    "/about/kambo-treatments": "/master-plants",
+  };
+  for (const [from, to] of Object.entries(moved)) {
+    const res = await request.get(from, { maxRedirects: 0 });
+    expect(res.status(), from).toBe(308);
+    expect(res.headers().location, from).toBe(to);
+  }
+});
+
 test("availability: cards render, none expired, CTA is a booking mailto and fires its event", async ({ page }) => {
   await open(page, "/");
   const section = page.locator("#availability");
@@ -123,5 +139,5 @@ test("FAQ: accordion opens and shows the solo-travel answer", async ({ page }) =
 
 test("home reviews show the centralized conservative count", async ({ page }) => {
   await open(page, "/");
-  await expect(page.locator(".rating-block__count")).toHaveText(/from 180\+ Google reviews/);
+  await expect(page.locator(".rating-block__count")).toHaveText(/from 200\+ Google reviews/);
 });

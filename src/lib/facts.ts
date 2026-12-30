@@ -196,16 +196,14 @@ export const FACTS = {
   //
   // Google: `countDisplay` is an intentionally rounded-down floor so it does not
   // go stale as reviews accrue. `countExact` / `countConfirmed` record the last
-  // value actually confirmed against the public profile. A 2026-09-03 audit
-  // (docs/evidence-architecture/) observed roughly 192, but that was not
-  // independently re-verifiable in-session, so the floor and exact value below
-  // are unchanged. Re-verify the live profile before raising them.
+  // value actually confirmed against the public profile. Re-verify the live
+  // profile before raising them.
   reputation: {
     google: {
       rating: "5.0",
-      countExact: 182,
-      countDisplay: "180+",
-      countConfirmed: "2026-05 (repository; not re-verified against the live profile in 2026-09)",
+      countExact: 210,
+      countDisplay: "200+",
+      countConfirmed: "2026-12-30 (public Google Business Profile: 5.0, 210 reviews)",
       profileUrl: "https://share.google/tiFj2NeKbOzgqksP4",
     },
     ayaAdvisors: {
