@@ -13,6 +13,7 @@
 // Exit code: 1 if any check FAILs, else 0. WARN never fails the run.
 // See docs/change-ledger/ and .github/workflows/site-health.yml.
 
+import { resolveMx } from "node:dns/promises";
 import { writeFile } from "node:fs/promises";
 
 const PRODUCTION_ORIGIN = "https://dreamglade.com";
@@ -26,6 +27,19 @@ const WARN_RUNWAY_DAYS = 60;
 // Paul" is the CURRENT intentional availability CTA label and is deliberately
 // not listed (open question for Wade/Clarisa — see docs/change-ledger).
 const PROHIBITED_VISIBLE = [/\bTODO\b/, /\bFIXME\b/, /lorem ipsum/i, /\bundefined\b/, /\[object /, /\bNaN\b/, /\{\{.*\}\}/, /NEEDS HUMAN CONFIRMATION/, /\[GAP\]/, /placeholder text/i];
+
+// A sample of old WordPress URLs, one per destination, that must keep redirecting.
+const LEGACY_REDIRECTS: Record<string, string> = {
+  "/tanya-london-u-k": "/#reviews",
+  "/victor-sweden": "/#reviews",
+  "/about/stace": "/#about",
+  "/about/ceremony": "/what-to-expect",
+  "/about/kambo-treatments": "/master-plants",
+  "/come-prepared": "/safety-preparation",
+  "/services/booking-a-retreat": "/#pricing",
+  "/contact-us": "/apply",
+  "/resources": "/faq",
+};
 
 type Status = "PASS" | "FAIL" | "WARN" | "SKIP";
 type Result = { id: string; status: Status; detail: string };
@@ -206,10 +220,33 @@ async function main() {
     const valid = /^mailto:booking@dreamglade\.com(\?subject=[^&\s]+)?$/;
     const bad: string[] = [];
     let n = 0;
-    for (const p of PAGES) for (const m of pages.get(p)!.body.matchAll(/href="(mailto:[^"]*)"/g)) { n++; if (!valid.test(unescapeAttr(m[1]))) bad.push(`${p}: ${m[1].slice(0, 60)}`); }
-    // The Apply gate composes its mailto in client JS; the address must still be present in /apply.
-    const gate = pages.get("/apply")!.body.includes("booking@dreamglade.com") || n > 0;
-    bad.length || (n === 0 && !gate) ? fail("BOOKING_EMAIL", bad.join("; ") || "no booking email link found") : pass("BOOKING_EMAIL", `${n} mailto links, all booking@dreamglade.com and well-formed`);
+    for (const p of PAGES) {
+      const found = [...pages.get(p)!.body.matchAll(/href="(mailto:[^"]*)"/g)];
+      // Every page with an inquiry button must keep a real mailto link: the
+      // address appearing as plain text is not a working button.
+      if (!found.length && p !== "/terms-and-conditions") bad.push(`${p}: no mailto link`);
+      for (const m of found) { n++; if (!valid.test(unescapeAttr(m[1]))) bad.push(`${p}: ${m[1].slice(0, 60)}`); }
+    }
+    bad.length ? fail("BOOKING_EMAIL", bad.join("; ")) : pass("BOOKING_EMAIL", `${n} mailto links, all booking@dreamglade.com and well-formed`);
+  });
+
+  // Catches a DNS change that would silently stop inquiry email. It cannot
+  // prove the inbox itself accepts or reads messages.
+  await attempt("INQUIRY_MAIL_DNS", async () => {
+    if (!IS_PRODUCTION) return record("INQUIRY_MAIL_DNS", "SKIP", "only meaningful against production");
+    const mx = await resolveMx("dreamglade.com");
+    mx.length ? pass("INQUIRY_MAIL_DNS", `dreamglade.com has ${mx.length} mail (MX) records`) : fail("INQUIRY_MAIL_DNS", "dreamglade.com has no mail (MX) records");
+  });
+
+  await attempt("LEGACY_REDIRECTS", async () => {
+    const bad: string[] = [];
+    for (const [from, to] of Object.entries(LEGACY_REDIRECTS)) {
+      const r = await get(BASE + from);
+      const target = r.location ? new URL(r.location, BASE) : null;
+      const got = target ? `${target.pathname}${target.hash}` : "none";
+      if (![301, 308].includes(r.status) || got !== to) bad.push(`${from} = ${r.status} -> ${got} (want ${to})`);
+    }
+    bad.length ? fail("LEGACY_REDIRECTS", bad.join("; ")) : pass("LEGACY_REDIRECTS", `${Object.keys(LEGACY_REDIRECTS).length} old URLs still redirect permanently`);
   });
 
   await attempt("NO_PLACEHOLDERS", async () => {

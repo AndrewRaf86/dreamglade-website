@@ -11,12 +11,12 @@ Newest first. Field definitions and rules: [README.md](README.md).
 - **HYPOTHESIS:** Sending old URLs to the closest current page keeps visitors and search signals that a 404 or a loosely related page loses; loading the lead image eagerly shortens largest paint on `/what-to-expect`.
 - **WHY:** Read-only audit, 2026-12-30.
 - **BASELINE:** Traffic baselines are kept out of this public repository (owner's private SEO report). Lab: `/what-to-expect` mobile LCP about 3.7 s.
-- **EXPECTED_OUTCOME:** No 404 on the listed legacy URLs; `/what-to-expect` lead image requested without lazy-loading delay.
+- **EXPECTED_OUTCOME:** No 404 on the listed legacy URLs; `/what-to-expect` lead image requested without lazy-loading delay; smaller images in browsers that support AVIF.
 - **PRIMARY_METRIC:** Search Console clicks to `/master-plants`; 404 views on legacy paths in Vercel Analytics.
 - **SECONDARY_METRIC:** Lab LCP on `/what-to-expect`.
 - **MEASUREMENT_WINDOW:** 28 and 90 days after deploy.
 - **STATUS:** PENDING
-- **NOTES:** A local before/after Lighthouse run showed simulated mobile LCP essentially unchanged (3.4 s → 3.3 s), so no speed gain is claimed. Restoring old testimonial pages is not part of this change: no republication permission is on record.
+- **NOTES:** Eager loading alone moved throttled mobile LCP on `/what-to-expect` only from about 4.3 s to 4.2 s. Serving AVIF (added in the same PR) brought it to about 2.7 s (local lab, devtools throttling, 3 runs each; the lead image went from 230 KB to 105 KB). Also added: `/services` and `/resources` redirects; health checks for legacy redirects, mail DNS and a real mailto link on every inquiry page; non-breaking lockfile security updates (`npm audit`: 0). Restoring old testimonial pages is not part of this change: no republication permission is on record.
 
 ### DG-2026-008 — Apply / "Begin your application" buttons become direct mailto links
 - **DATE:** PROPOSED (on merge of the booking-buttons PR)

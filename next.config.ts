@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  images: { formats: ["image/webp"] },
+  images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     return [
       // Canonical host consolidation. https://www.dreamglade.com/* currently
@@ -147,6 +147,9 @@ const nextConfig: NextConfig = {
       { source: "/victor-sweden", destination: "/#reviews", permanent: true },
       { source: "/sabrina-w-canada", destination: "/#reviews", permanent: true },
       { source: "/david-m-canada", destination: "/#reviews", permanent: true },
+      // Old WordPress parent pages of the /services/* and /resources/* URLs above.
+      { source: "/services", destination: "/what-to-expect", permanent: true },
+      { source: "/resources", destination: "/faq", permanent: true },
       { source: "/privacy-tools", destination: "/terms-and-conditions", permanent: true },
       { source: "/about/shipibo-healers", destination: "/#healers", permanent: true },
       { source: "/about/sauna-sweat-lodge/:path+", destination: "/what-to-expect", permanent: true },

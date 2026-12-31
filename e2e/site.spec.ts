@@ -35,6 +35,8 @@ test("404 page is a real 404 with a way back", async ({ page }) => {
 test("legacy URLs that used to 404 now redirect permanently", async ({ request }) => {
   const moved = {
     "/victor-sweden": "/#reviews",
+    "/services": "/what-to-expect",
+    "/resources": "/faq",
     "/privacy-tools": "/terms-and-conditions",
     "/about/shipibo-healers": "/#healers",
     "/about/ceremony/dsc03439": "/what-to-expect",
