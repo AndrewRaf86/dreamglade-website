@@ -53,7 +53,7 @@ export default function WhatToExpect() {
         <div className="container">
           <div className="two-col">
             <div className="two-col__media">
-              <SiteImage src="/images/bridge-overview.jpg" alt="A wooden bridge crossing the lake at Dreamglade, surrounded by palms and rainforest" width={960} height={1280} />
+              <SiteImage src="/images/bridge-overview.jpg" alt="A wooden bridge crossing the lake at Dreamglade, surrounded by palms and rainforest" width={960} height={1280} loading="eager" fetchPriority="high" />
               <p className="two-col__caption">The bridge across the lake, on arrival</p>
             </div>
             <div>

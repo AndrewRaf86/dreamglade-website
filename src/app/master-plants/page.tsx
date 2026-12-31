@@ -50,7 +50,7 @@ export default function MasterPlants() {
         <div className="container container--narrow">
           <div className="notice notice--medical">
             <span className="notice__label">Medical disclaimer</span>
-            <h3>This page describes cultural and traditional practice — not medicine.</h3>
+            <h2>This page describes cultural and traditional practice — not medicine.</h2>
             <p>
               Dreamglade is a retreat center, not a medical provider. The descriptions below reflect Shipibo and Amazonian tradition and what guests commonly report — they are not medical claims, and no plant on this page is offered as a treatment, therapy, or cure for any physical or mental health condition. See <TrackedLink href="/safety-preparation" event="Safety Click" properties={{ location: "master-plants-disclaimer", destination: "safety" }}>Safety &amp; Preparation</TrackedLink> for how Dreamglade screens guests and reviews medications before confirming a stay.
             </p>

@@ -22,14 +22,15 @@ The same click sends one event to Vercel Analytics and one matching event to GA4
 
 | Visitor action | Vercel event name | GA4 event name |
 |---|---|---|
-| Apply click (hero, nav, pricing, footer) | Apply Click | `apply_click` |
+| "Apply" links that open the Apply page (nav, pricing, footer) | Apply Click | `apply_click` |
 | Availability card click | Availability Click | `availability_click` |
-| Email click (mailto step) | Email Click | `email_click` |
+| Inquiry buttons that open an email draft (hero, Apply page, page footers) | Email Click | `email_click` |
 | WhatsApp click | WhatsApp Click | `whatsapp_click` |
 | Safety link click (nav, homepage, footer, FAQ page) | Safety Click | `safety_click` |
 | FAQ link click (nav, homepage, footer) | FAQ Click | `faq_click` |
 | What to Expect link click (nav, homepage, footer) | Experience Click | `experience_click` |
 | Pricing link click (homepage, footer, FAQ page) | Pricing Click | `pricing_click` |
+| Master Plants link click | Plants Click | `plants_click` |
 | About link click (hero, nav, footer) | About Click | `about_click` |
 | YouTube link click | YouTube Click | `youtube_click` |
 | Instagram link click | Instagram Click | `instagram_click` |
@@ -54,8 +55,9 @@ Each event also records roughly *where* on the site it happened (e.g. "hero", "n
 
 ## 7. What each event means, in plain terms
 
-- **Apply Click** = interest. Someone is thinking about coming.
-- **Email Click** = a real lead. Someone finished the steps and is about to email us.
+- **Apply Click** = interest. Someone went to read about applying.
+- **Email Click** = contact intent. Someone tapped a button that opens an email draft. It does **not** show that an email was sent, or that a booking happened; only Paul's inbox can show that.
+- **Change on 2026-12-13:** the main inquiry buttons became direct email links. Before that date they opened a Terms pop-up and counted differently, so do not compare Apply or Email clicks across it.
 - **Availability Click** = someone is checking a specific date range.
 - **Safety / FAQ / Experience Click** = someone is doing research before deciding.
 - **Pricing Click** = someone wants to know the cost — often a sign they're close to applying.
@@ -65,14 +67,14 @@ Each event also records roughly *where* on the site it happened (e.g. "hero", "n
 ## 8. What to check weekly
 
 1. Total visitors this week vs. last week (Vercel or GA4).
-2. Number of **Apply Clicks** and **Email Clicks** — are people starting and finishing the inquiry step?
+2. Number of **Apply Clicks** and **Email Clicks** — how much contact interest there is.
 3. Which **Availability Click** date ranges are getting attention.
 4. Any big spike or drop compared to a normal week.
 
 ## 9. How to interpret the numbers
 
 - A rise in visitors after posting on Instagram/YouTube = that content is working.
-- More Apply Clicks than Email Clicks is normal — not everyone who starts finishes right away.
+- Apply Clicks and Email Clicks come from different buttons, so one is not a step of the other. Do not divide them into a "conversion rate".
 - A date range with a lot of Availability Clicks may be popular, or people may be confused about whether it's open — worth a look either way.
 - Lots of Safety/FAQ/Pricing clicks before an Apply Click suggests people are doing real research, which is a good sign.
 

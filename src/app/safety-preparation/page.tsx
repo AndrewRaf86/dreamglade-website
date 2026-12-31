@@ -49,7 +49,7 @@ export default function SafetyPreparation() {
         <div className="container container--narrow">
           <div className="notice notice--medical">
             <span className="notice__label">Medical disclaimer</span>
-            <h3>Dreamglade is a retreat center, not a medical provider.</h3>
+            <h2>Dreamglade is a retreat center, not a medical provider.</h2>
             <p>
               Dreamglade provides traditional ayahuasca ceremonies in a ceremonial and cultural context. We do not offer medical treatment, therapy, detox, or cures for any physical or mental health condition, and nothing on this site is medical advice. Decisions about medications, diagnoses, or medical care belong to you and your own qualified healthcare professional — not Dreamglade or Paul. Paul reviews every inquiry personally, but his review is only a human hosting decision based on what an applicant discloses; it is not a medical opinion, medical clearance, or a guarantee of suitability or safety. Participants are responsible for consulting their own healthcare professional before applying.
             </p>

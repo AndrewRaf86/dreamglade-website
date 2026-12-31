@@ -197,7 +197,7 @@ export default function FAQ() {
               <p>No — we recommend waiting until Paul has reviewed your application and confirmed your dates before you book flights. Once your place is confirmed and your deposit is in, you can book with confidence.</p>
             </FAQItem>
             <FAQItem question="What is the deposit and cancellation policy?">
-              <p>A 50% deposit confirms your place. Cancellations within seven days get your deposit back minus a $100 cancellation fee. Specifics are confirmed in the Stage 2 registration and agreement.</p>
+              <p>A 50% deposit confirms your place. Cancellations within seven days of paying the deposit get your deposit back minus a $100 cancellation fee. Specifics are confirmed in the Stage 2 registration and agreement.</p>
             </FAQItem>
             <FAQItem question="How long can I stay?">
               <p>Minimum five nights (three ceremonies). Maximum two weeks (six ceremonies).</p>

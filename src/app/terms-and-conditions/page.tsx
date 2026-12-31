@@ -44,7 +44,7 @@ export default function TermsAndConditions() {
         <div className="container container--narrow">
           <div className="notice notice--medical" style={{ marginBottom: "clamp(48px, 5vw, 72px)" }}>
             <span className="notice__label">Medical disclaimer</span>
-            <h3>Dreamglade is a retreat center, not a medical provider.</h3>
+            <h2>Dreamglade is a retreat center, not a medical provider.</h2>
             <p>
               Dreamglade provides traditional ayahuasca ceremonies in a ceremonial and cultural context. We do not offer medical treatment, therapy, or cures for any physical or mental health condition. Participants are responsible for consulting their healthcare providers regarding any medical concerns.
             </p>

@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  images: { formats: ["image/webp"] },
+  images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     return [
       // Canonical host consolidation. https://www.dreamglade.com/* currently
@@ -31,8 +31,8 @@ const nextConfig: NextConfig = {
       { source: "/services/retreat-services", destination: "/what-to-expect", permanent: true },
       { source: "/about/sauna-sweat-lodge", destination: "/what-to-expect", permanent: true },
       { source: "/come-prepared", destination: "/safety-preparation", permanent: true },
-      { source: "/about/medicinal-plant-dietas", destination: "/safety-preparation", permanent: true },
-      { source: "/about/kambo-treatments", destination: "/safety-preparation", permanent: true },
+      { source: "/about/medicinal-plant-dietas", destination: "/master-plants", permanent: true },
+      { source: "/about/kambo-treatments", destination: "/master-plants", permanent: true },
       { source: "/the-dream-team", destination: "/#healers", permanent: true },
       { source: "/the-dream-team/shipibo-healers", destination: "/#healers", permanent: true },
       { source: "/the-dream-team/owners-facilitators-wade-clarisa", destination: "/#about", permanent: true },
@@ -142,6 +142,20 @@ const nextConfig: NextConfig = {
       { source: "/the-dream-team/yoga-breathwork-teacher-mair-breen", destination: "/what-to-expect", permanent: true },
       { source: "/paige-s-new-york-state-u-s-a", destination: "/#reviews", permanent: true },
       { source: "/home/:path*", destination: "/", permanent: true },
+      // Legacy URLs that still returned 404 when checked 2026-12-30, including
+      // WordPress attachment pages nested under former content pages.
+      { source: "/victor-sweden", destination: "/#reviews", permanent: true },
+      { source: "/sabrina-w-canada", destination: "/#reviews", permanent: true },
+      { source: "/david-m-canada", destination: "/#reviews", permanent: true },
+      // Old WordPress parent pages of the /services/* and /resources/* URLs above.
+      { source: "/services", destination: "/what-to-expect", permanent: true },
+      { source: "/resources", destination: "/faq", permanent: true },
+      { source: "/privacy-tools", destination: "/terms-and-conditions", permanent: true },
+      { source: "/about/shipibo-healers", destination: "/#healers", permanent: true },
+      { source: "/about/sauna-sweat-lodge/:path+", destination: "/what-to-expect", permanent: true },
+      { source: "/about/ceremony/:path+", destination: "/what-to-expect", permanent: true },
+      { source: "/about/medicinal-plant-dietas/:path+", destination: "/master-plants", permanent: true },
+      { source: "/about/ayahuasca-and-amazonian-shamanism/:path+", destination: "/what-to-expect", permanent: true },
     ];
   },
 };
